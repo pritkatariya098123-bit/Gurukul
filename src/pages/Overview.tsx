@@ -8,18 +8,41 @@ import { Link } from "react-router-dom";
 
 export default function Overview() {
     return (
-        <div className="w-screen min-h-screen scrolls flex flex-col items-center bg-[#FDFBF7] overflow-x-hidden scrollbar-hide">
+        <div className="w-screen min-h-screen scrolls flex flex-col items-center overflow-x-hidden scrollbar-hide">
             <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
                 <motion.div
                     animate={{ x: [0, 50, 0], y: [0, 30, 0], scale: [1, 1.1, 1] }}
                     transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute -top-20 -left-20 w-72 h-72 md:w-125 md:h-125 bg-[#F5F5DC] rounded-full blur-[80px] md:blur-[100px] opacity-60"
+                    className="absolute -top-20 -left-20 w-72 h-72 md:w-125 md:h-125 bg-[#ffa0a0] rounded-full blur-[80px] md:blur-[100px] opacity-60"
                 />
                 <motion.div
                     animate={{ x: [0, -40, 0], y: [0, 60, 0] }}
                     transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute top-1/2 -right-10 w-80 h-80 md:w-150 md:h-150 bg-[#FFFDD0] rounded-full blur-[100px] md:blur-[120px] opacity-50"
+                    className="absolute top-1/2 -right-10 w-80 h-80 md:w-150 md:h-150 bg-[#a3c0ff] rounded-full blur-[100px] md:blur-[120px] opacity-50"
                 />
+            </div>
+            <div
+                className="fixed inset-0 -z-20 opacity-[0.04] pointer-events-none"
+                style={{
+                    backgroundImage: `
+                        linear-gradient(to right, #991b1b 1.5px, transparent 1.5px),
+                        linear-gradient(to bottom, #991b1b 1.5px, transparent 1.5px)
+                    `,
+                    backgroundSize: '45px 45px',
+                    animation: 'grid-move 15s linear infinite'
+                }}
+            >
+                <style>{`
+                    @keyframes grid-move {
+                        0% { 
+                            background-position: 0 0; 
+                        }
+                        100% { 
+                            /* 45px size che, etle exactly 45px move karva thi seamless loop thase */
+                            background-position: 45px 45px; 
+                        }
+                    }
+                `}</style>
             </div>
 
             <div className="fixed top-0 left-0 w-full z-50 p-2 md:p-4">
